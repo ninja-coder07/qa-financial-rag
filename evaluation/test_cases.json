@@ -1,0 +1,14 @@
+[
+  {
+    "question": "What is KYC?",
+    "expected_keywords": ["know your customer", "identity", "verification"]
+  },
+  {
+    "question": "What are fraud reporting guidelines?",
+    "expected_keywords": ["report", "fraud", "bank", "guidelines"]
+  },
+  {
+    "question": "What are investor rights?",
+    "expected_keywords": ["investor", "rights", "protection"]
+  }
+]
