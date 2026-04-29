@@ -20,7 +20,9 @@ class RAGPipeline:
         contexts = [r["text"] for r in results]
         scores = [r["score"] for r in results]
 
-        # Limit context (for speed)
+        # ---------------------------
+        # 🔹 Limit Context (speed)
+        # ---------------------------
         top_k = min(3, len(contexts))
         context_text = "\n\n".join(contexts[:top_k])
 
@@ -35,21 +37,23 @@ class RAGPipeline:
             confidence = 0.0
 
         # ---------------------------
-        # 🔥 LOW CONFIDENCE FALLBACK
+        # 🔥 SMART ROUTING (IMPORTANT)
         # ---------------------------
-        if confidence < 0.3:
-            context_text = ""  # allow LLM to answer generally
+        use_context = True
+
+        # Conditions where retrieval is weak
+        if confidence < 0.3 or len(context_text.strip()) < 50:
+            use_context = False
 
         # ---------------------------
-        # 🔹 Prompt
+        # 🔹 Prompt Selection
         # ---------------------------
-        prompt = f"""
+        if use_context:
+            prompt = f"""
 You are a financial assistant.
 
-Rules:
-1. If relevant context is available, use it.
-2. If context is weak or missing, provide a general explanation.
-3. Keep answers concise and structured.
+Use ONLY the provided context to answer.
+Keep the answer concise and structured.
 
 Context:
 {context_text}
@@ -59,6 +63,20 @@ Question:
 
 Answer:
 """
+        else:
+            prompt = f"""
+You are a financial expert.
+
+Answer the question clearly and concisely using your knowledge.
+If relevant, include financial context.
+
+Question:
+{query}
+
+Answer:
+"""
+            # Adjust confidence for general answers
+            confidence = 0.5
 
         # ---------------------------
         # 🔹 LLM Call
