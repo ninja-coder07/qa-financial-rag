@@ -212,13 +212,6 @@ Output:
 
 ---
 
-## Author
-
-Vaishnavi Turkane
-Data Scientist | Fraud Detection | Fintech AI
-
----
-
 ## Acknowledgement
 
 If you find this project useful, consider starring the repository.
