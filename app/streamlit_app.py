@@ -45,14 +45,16 @@ with tab1:
         # Generate response
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
-                answer, contexts = rag.generate_answer(prompt)
+                answer, contexts, confidence = rag.generate_answer(prompt)
 
                 st.markdown(answer)
+                st.markdown(f"**Confidence Score:** {confidence}")
 
                 # Show sources
                 with st.expander("📄 Sources"):
                     for i, ctx in enumerate(contexts):
-                        st.markdown(f"**Chunk {i+1}:** {ctx[:300]}...")
+                        st.markdown(f"**Source {i+1}:**")
+                        st.code(ctx[:300])
 
         # Save assistant response
         st.session_state.messages.append({"role": "assistant", "content": answer})

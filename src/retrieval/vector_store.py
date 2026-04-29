@@ -29,4 +29,15 @@ class VectorStore:
 
     def search(self, query_embedding, k=5):
         D, I = self.index.search(query_embedding, k)
-        return [self.texts[i] for i in I[0]]
+
+        results = []
+        for idx, dist in zip(I[0], D[0]):
+            text = self.texts[idx]
+            score = 1 / (1 + dist)  # convert distance → similarity
+
+            results.append({
+                "text": text,
+                "score": float(score)
+            })
+
+        return results
